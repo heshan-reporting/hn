@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>That's Mining — CMM Campaign Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ═══════════════════════ SIDEBAR ═══════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-mark">⛏</div>
+    <div>
+      <div class="sidebar-logo-title">That's Mining</div>
+      <div class="sidebar-logo-sub">CMM Campaign</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a class="nav-item active" data-section="overview" href="#">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M2 4a2 2 0 012-2h3a2 2 0 012 2v3a2 2 0 01-2 2H4a2 2 0 01-2-2V4zm9 0a2 2 0 012-2h3a2 2 0 012 2v3a2 2 0 01-2 2h-3a2 2 0 01-2-2V4zM2 13a2 2 0 012-2h3a2 2 0 012 2v3a2 2 0 01-2 2H4a2 2 0 01-2-2v-3zm9 0a2 2 0 012-2h3a2 2 0 012 2v3a2 2 0 01-2 2h-3a2 2 0 01-2-2v-3z"/></svg>
+      <span>Overview</span>
+    </a>
+    <a class="nav-item" data-section="lead-gen" href="#">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>
+      <span>Lead Generation</span>
+    </a>
+    <a class="nav-item" data-section="awareness" href="#">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+      <span>Reach & Awareness</span>
+    </a>
+    <a class="nav-item" data-section="campaigns" href="#">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/><path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5z"/></svg>
+      <span>All Campaigns</span>
+    </a>
+    <a class="nav-item" data-section="clarity" href="#">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6.672 1.911a1 1 0 10-1.932.518l.259.966a1 1 0 001.932-.518l-.26-.966zM2.429 4.74a1 1 0 10-.517 1.932l.966.259a1 1 0 00.517-1.932l-.966-.26zm8.814-.569a1 1 0 00-1.415-1.414l-.707.707a1 1 0 101.415 1.415l.707-.708zm-7.071 7.072l.707-.707A1 1 0 003.465 9.12l-.708.707a1 1 0 001.415 1.415zm3.2-5.171a1 1 0 00-1.3 1.3l4 10a1 1 0 001.823.075l1.38-2.759 3.018 3.02a1 1 0 001.414-1.415l-3.019-3.02 2.76-1.379a1 1 0 00-.076-1.822l-10-4z"/></svg>
+      <span>Landing Page</span>
+      <span class="clarity-dot connected" id="clarity-nav-dot" title="Clarity connected"></span>
+    </a>
+    <a class="nav-item" data-section="alerts" href="#">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"/></svg>
+      <span>Alerts & Actions</span>
+      <span class="alert-badge" id="alert-badge">7</span>
+    </a>
+    <a class="nav-item" data-section="recommendations" href="#">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.708zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.107.028-.214.028-.321C12 11.134 9.866 9 7.207 9c-.58 0-1.138.11-1.648.312l.31 1.558A5 5 0 0110 11a2 2 0 11-2 6v-1h4z"/></svg>
+      <span>Recommendations</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-validation-btn" onclick="document.getElementById('validation-modal').style.display='flex'">
+    <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"/></svg>
+    Validation Report
+  </div>
+
+  <div class="sidebar-footer">
+    <div>Data: Meta Billing + Clarity</div>
+    <div id="sidebar-generated"></div>
+  </div>
+</aside>
+
+<!-- Mobile hamburger -->
+<button class="hamburger" id="hamburger" aria-label="Toggle sidebar">
+  <span></span><span></span><span></span>
+</button>
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<!-- ═══════════════════════ MAIN ═══════════════════════════ -->
+<main class="main-content" id="main">
+
+  <!-- TOP HEADER -->
+  <header class="top-header">
+    <div class="header-left">
+      <h1 class="page-title" id="page-title">Overview</h1>
+      <span class="week-badge" id="week-badge"></span>
+    </div>
+    <div class="header-right">
+      <div class="search-wrapper">
+        <svg class="search-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"/></svg>
+        <input type="text" id="search-input" class="search-input" placeholder="Search campaigns…">
+      </div>
+      <select id="type-filter" class="type-filter">
+        <option value="all">All Types</option>
+        <option value="awareness">Awareness</option>
+        <option value="lead_gen">Lead Gen</option>
+        <option value="conversion">Conversion</option>
+        <option value="traffic">Traffic</option>
+        <option value="engagement">Engagement</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- ═══ OVERVIEW ════════════════════════════════════════ -->
+  <section class="section active" id="section-overview">
+
+    <!-- [1] KPI CARDS -->
+    <div class="kpi-grid" id="kpi-grid"></div>
+
+    <!-- [2] WEEKLY SUMMARY CARD -->
+    <div class="summary-card summary-card--blue" id="weekly-summary-card">
+      <div class="summary-card-left">
+        <div class="summary-header">
+          <span class="summary-icon">📋</span>
+          <h2 class="summary-title" id="weekly-summary-title"></h2>
+        </div>
+        <p class="summary-body" id="weekly-summary-body"></p>
+        <div class="summary-notice" id="no-prior-week-notice" style="display:none">
+          <span>⚠️</span> Single billing period — no prior week comparison available. Upload two weeks of data to enable WoW analysis.
+        </div>
+      </div>
+      <div class="summary-pills" id="weekly-summary-pills"></div>
+    </div>
+
+    <!-- [3] CHARTS ROW -->
+    <div class="charts-row">
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <h3 class="chart-title">Campaign Performance</h3>
+            <p class="chart-subtitle">Top campaigns by selected metric</p>
+          </div>
+          <div class="toggle-group" id="campaign-metric-toggle">
+            <button class="toggle-btn active" data-val="spend">Spend</button>
+            <button class="toggle-btn" data-val="results">Results</button>
+            <button class="toggle-btn" data-val="cpm">CPM</button>
+          </div>
+        </div>
+        <div class="chart-wrapper"><canvas id="chart-campaign"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <h3 class="chart-title">Spend by Objective</h3>
+            <p class="chart-subtitle">Budget allocation across campaign types</p>
+          </div>
+        </div>
+        <div class="chart-wrapper chart-wrapper--sm"><canvas id="chart-spend-type"></canvas></div>
+      </div>
+    </div>
+
+    <!-- [4] REACH SNAPSHOT -->
+    <div class="section-heading"><h2>📡 Campaign Performance Snapshot</h2></div>
+    <div class="snapshot-grid" id="snapshot-grid"></div>
+
+    <!-- [5] REACH SUMMARY CARD -->
+    <div class="summary-card summary-card--purple" id="reach-summary-card">
+      <div class="summary-card-left">
+        <div class="summary-header">
+          <span class="summary-icon">📡</span>
+          <h2 class="summary-title">Reach & Awareness Summary</h2>
+        </div>
+        <p class="summary-body" id="reach-summary-body"></p>
+      </div>
+      <div class="reach-stats-table" id="reach-stats-table"></div>
+    </div>
+
+    <!-- [6] FULL IMPRESSIONS CHART -->
+    <div class="chart-card chart-card--full">
+      <div class="chart-card-header">
+        <div>
+          <h3 class="chart-title">Impressions by Campaign — Full Account</h3>
+          <p class="chart-subtitle">Apr 23–29, 2026 · All 20 campaigns</p>
+        </div>
+        <div class="toggle-group" id="impressions-sort-toggle">
+          <button class="toggle-btn active" data-val="impressions">By Impressions</button>
+          <button class="toggle-btn" data-val="spend">By Spend</button>
+        </div>
+      </div>
+      <div class="chart-wrapper chart-wrapper--tall"><canvas id="chart-all-impressions"></canvas></div>
+    </div>
+
+    <!-- [7] CLARITY QUICK-GLANCE ROW -->
+    <div id="clarity-quickglance-section"></div>
+
+  </section>
+
+  <!-- ═══ LEAD GEN ════════════════════════════════════════ -->
+  <section class="section" id="section-lead-gen">
+    <div class="section-heading"><h2>🎯 Lead Generation &amp; Conversion</h2></div>
+    <div class="kpi-grid kpi-grid--4" id="leadgen-kpi-grid"></div>
+    <div class="charts-row" style="margin-top:24px">
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div><h3 class="chart-title">Results by Campaign</h3><p class="chart-subtitle">Quiz leads vs Job conversions</p></div>
+        </div>
+        <div class="chart-wrapper"><canvas id="chart-lead-by-campaign"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div><h3 class="chart-title">CPL Comparison</h3><p class="chart-subtitle">Cost per result across lead-gen campaigns</p></div>
+        </div>
+        <div class="chart-wrapper"><canvas id="chart-cpl-comparison"></canvas></div>
+      </div>
+    </div>
+    <div class="section-heading" style="margin-top:24px"><h2>Lead Gen Campaigns</h2></div>
+    <div class="campaigns-grid" id="leadgen-grid"></div>
+  </section>
+
+  <!-- ═══ AWARENESS ════════════════════════════════════════ -->
+  <section class="section" id="section-awareness">
+    <div class="section-heading"><h2>📡 Reach &amp; Awareness</h2></div>
+    <div class="kpi-grid kpi-grid--4" id="awareness-kpi-grid"></div>
+    <div class="charts-row" style="margin-top:24px">
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div><h3 class="chart-title">Reach by Campaign Segment</h3><p class="chart-subtitle">Individual campaign reach figures</p></div>
+        </div>
+        <div class="chart-wrapper"><canvas id="chart-reach-by-campaign"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div><h3 class="chart-title">CPM by Campaign</h3><p class="chart-subtitle">Cost per 1,000 impressions</p></div>
+        </div>
+        <div class="chart-wrapper"><canvas id="chart-cpm-by-campaign"></canvas></div>
+      </div>
+    </div>
+    <div class="section-heading" style="margin-top:24px"><h2>Awareness Campaigns</h2></div>
+    <div class="campaigns-grid" id="awareness-grid"></div>
+  </section>
+
+  <!-- ═══ ALL CAMPAIGNS ════════════════════════════════════ -->
+  <section class="section" id="section-campaigns">
+    <div class="section-heading"><h2>📋 All Campaigns</h2></div>
+    <div class="campaigns-grid" id="all-campaigns-grid"></div>
+    <div class="table-card">
+      <div class="table-top-bar">
+        <span class="table-info" id="table-info"></span>
+        <div class="table-pagination" id="table-pagination"></div>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table" id="campaigns-table">
+          <thead>
+            <tr>
+              <th class="sortable" data-col="name">Campaign <span class="sort-icon">↕</span></th>
+              <th class="sortable" data-col="type">Type <span class="sort-icon">↕</span></th>
+              <th>Status</th>
+              <th class="sortable" data-col="spend">Spend <span class="sort-icon">↕</span></th>
+              <th class="sortable" data-col="impressions">Impressions <span class="sort-icon">↕</span></th>
+              <th class="sortable" data-col="reach">Reach <span class="sort-icon">↕</span></th>
+              <th class="sortable" data-col="frequency">Frequency <span class="sort-icon">↕</span></th>
+              <th class="sortable" data-col="cpm">CPM <span class="sort-icon">↕</span></th>
+              <th class="sortable" data-col="results">Results <span class="sort-icon">↕</span></th>
+              <th class="sortable" data-col="cpl">Cost/Result <span class="sort-icon">↕</span></th>
+              <th>Clarity Signal</th>
+            </tr>
+          </thead>
+          <tbody id="campaigns-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CLARITY / LANDING PAGE ══════════════════════════ -->
+  <section class="section" id="section-clarity">
+
+    <!-- 7A: Clarity Summary Card -->
+    <div class="summary-card summary-card--clarity" id="clarity-summary-card">
+      <div class="summary-card-left">
+        <div class="summary-header">
+          <span class="summary-icon">🖱️</span>
+          <h2 class="summary-title" id="clarity-summary-title"></h2>
+        </div>
+        <p class="summary-body" id="clarity-summary-body"></p>
+      </div>
+      <div class="summary-pills" id="clarity-summary-pills"></div>
+    </div>
+
+    <!-- 7B: Clarity KPI Cards -->
+    <div class="kpi-grid kpi-grid--4" id="clarity-kpi-grid"></div>
+
+    <!-- 7C: Behaviour Signals -->
+    <div class="behaviour-card" id="behaviour-card">
+      <div class="behaviour-card-header">
+        <h3>⚠️ User Friction Signals</h3>
+        <p class="chart-subtitle">Landing page UX indicators — lower is always better</p>
+      </div>
+      <div class="behaviour-cols" id="behaviour-cols"></div>
+      <div class="behaviour-footer" id="behaviour-footer"></div>
+    </div>
+
+    <!-- 7D: Page Breakdown -->
+    <div id="page-breakdown-section"></div>
+
+    <!-- Performance Metrics Card -->
+    <div class="perf-card" id="perf-card">
+      <h3 class="chart-title">⚡ Page Performance (Core Web Vitals)</h3>
+      <div class="perf-cols" id="perf-cols"></div>
+    </div>
+
+    <!-- Browser + Referrer -->
+    <div class="charts-row">
+      <div class="chart-card">
+        <div class="chart-card-header"><div><h3 class="chart-title">Traffic Sources</h3><p class="chart-subtitle">Top referrers this week</p></div></div>
+        <div class="chart-wrapper chart-wrapper--sm"><canvas id="chart-referrers"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-header"><div><h3 class="chart-title">Browser Breakdown</h3><p class="chart-subtitle">Sessions by browser type</p></div></div>
+        <div class="chart-wrapper chart-wrapper--sm"><canvas id="chart-browsers"></canvas></div>
+      </div>
+    </div>
+
+    <!-- 7F: Clarity Recommendations -->
+    <div class="section-heading"><h2>💡 Landing Page Recommendations</h2></div>
+    <div id="clarity-recommendations"></div>
+
+    <!-- 7G: HEATMAP -->
+    <div class="heatmap-card">
+      <div class="heatmap-card-header">
+        <div>
+          <h3 class="chart-title">🔥 Click Heatmap &amp; Scroll Depth</h3>
+          <p class="chart-subtitle">thatsmining.com.au — Mobile tap data · Apr 23–29, 2026</p>
+        </div>
+        <div class="toggle-group heatmap-toggle-group" id="heatmap-mode-toggle">
+          <button class="toggle-btn active" data-mode="all">All Clicks</button>
+          <button class="toggle-btn" data-mode="dead">Dead Clicks</button>
+          <button class="toggle-btn" data-mode="scroll">Scroll Map</button>
+        </div>
+      </div>
+      <div class="heatmap-panels">
+        <!-- Left: canvas panel -->
+        <div class="heatmap-canvas-panel">
+          <div class="heatmap-canvas-container" id="heatmap-container">
+            <canvas id="heatmap-wireframe-canvas"></canvas>
+            <canvas id="heatmap-heat-canvas"></canvas>
+            <div class="heatmap-scroll-strip-wrap">
+              <div class="heatmap-scroll-strip" id="heatmap-scroll-strip"></div>
+              <div class="heatmap-fold-50" id="heatmap-fold-50"><span class="fold-label">50% drop-off</span></div>
+              <div class="heatmap-fold-90" id="heatmap-fold-90"><span class="fold-label">90% drop-off</span></div>
+            </div>
+            <div class="heatmap-tooltip" id="heatmap-tooltip"></div>
+            <div class="heatmap-rage-rings" id="heatmap-rage-rings"></div>
+            <div class="heatmap-placeholder-msg" id="heatmap-placeholder-msg" style="display:none">
+              Add a HeatmapZones sheet to your Clarity export or upload a landing page screenshot to activate the click heatmap.
+            </div>
+          </div>
+        </div>
+        <!-- Right: leaderboard panel -->
+        <div class="heatmap-leaderboard-panel">
+          <h4 class="leaderboard-title">Top Click Zones</h4>
+          <p class="leaderboard-sub">By total mobile taps this week</p>
+          <div class="zone-list" id="zone-list"></div>
+          <div class="heatmap-insight-text" id="heatmap-insight-text"></div>
+          <div class="cta-fold-banner" id="cta-fold-banner" style="display:none">
+            ⚠️ Your Signup Form appears below the 27% scroll drop-off point — most paid visitors may never see it.
+          </div>
+          <div class="scroll-dist-chart-wrap">
+            <h5 style="margin:16px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary)">Scroll Distribution</h5>
+            <canvas id="chart-scroll-dist" height="140"></canvas>
+            <p style="font-size:11px;color:var(--text-muted);margin-top:6px;font-style:italic">est. — synthesised from 27.51% avg depth</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Click type breakdown -->
+    <div class="charts-row">
+      <div class="chart-card">
+        <div class="chart-card-header"><div><h3 class="chart-title">Click Type Breakdown</h3><p class="chart-subtitle">Share of all, dead, and rage taps</p></div></div>
+        <div class="chart-wrapper chart-wrapper--sm"><canvas id="chart-click-types"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-header"><div><h3 class="chart-title">Smart Events</h3><p class="chart-subtitle">Meaningful user actions this week</p></div></div>
+        <div class="chart-wrapper chart-wrapper--sm"><canvas id="chart-smart-events"></canvas></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══ ALERTS ══════════════════════════════════════════ -->
+  <section class="section" id="section-alerts">
+    <div class="section-heading"><h2>🔔 Alerts &amp; Actions</h2></div>
+    <div class="alerts-grid" id="alerts-grid"></div>
+  </section>
+
+  <!-- ═══ RECOMMENDATIONS ════════════════════════════════= -->
+  <section class="section" id="section-recommendations">
+    <div class="section-heading"><h2>💡 Recommendations</h2></div>
+    <div id="recommendations-list"></div>
+  </section>
+
+</main>
+
+<!-- ═══ VALIDATION MODAL ═══════════════════════════════════ -->
+<div class="modal-overlay" id="validation-modal" style="display:none" onclick="this.style.display='none'">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h3>📋 Data Validation Report</h3>
+      <button class="modal-close" onclick="document.getElementById('validation-modal').style.display='none'">✕</button>
+    </div>
+    <div id="validation-list" class="validation-list"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
